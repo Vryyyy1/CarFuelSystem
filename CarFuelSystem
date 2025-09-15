@@ -1,0 +1,77 @@
+public class CarFuelSystem {
+    private double fuelCapacity;
+    private double currentFuel;
+    private double fuelEfficiency;
+
+    public CarFuelSystem(double fuelCapacity, double fuelEfficiency) {
+        if (fuelCapacity <= 0 || fuelEfficiency <= 0) {
+            throw new IllegalArgumentException("Fuel capacity and efficiency must be positive values.");
+        }
+        this.fuelCapacity = fuelCapacity;
+        this.fuelEfficiency = fuelEfficiency;
+        this.currentFuel = 0;
+    }
+
+    public void refuel(double liters) {
+        if (liters <= 0) {
+            System.out.println("Invalid refuel amount. Must be greater than zero.");
+            return;
+        }
+
+        if (currentFuel + liters > fuelCapacity) {
+            double added = fuelCapacity - currentFuel;
+            currentFuel = fuelCapacity;
+            System.out.printf("Tank overfilled! Only added %.2fL to reach max capacity of %.2fL.%n", added, fuelCapacity);
+        } else {
+            currentFuel += liters;
+            System.out.printf("Refueled: %.2fL%n", liters);
+        }
+    }
+
+    public void drive(double distance) {
+        if (distance <= 0) {
+            System.out.println("Invalid distance. Must be greater than zero.");
+            returSn;
+        }
+
+        double maxDistance = currentFuel * fuelEfficiency;
+
+        if (distance <= maxDistance) {
+            currentFuel -= distance / fuelEfficiency;
+            System.out.printf("Driving %.2f km...%n", distance);
+            System.out.printf("Fuel left: %.2fL%n", currentFuel);
+        } else {
+            double actualDistance = maxDistance;
+            currentFuel = 0;
+            System.out.printf("Not enough fuel! You drove %.2f km until tank emptied.%n", actualDistance);
+            System.out.println("Fuel left: 0L");
+        }
+    }
+
+    public double getCurrentFuel() {
+        return currentFuel;
+    }
+
+    public boolean canDrive(double distance) {
+        if (distance <= 0) return false;
+        return (currentFuel * fuelEfficiency) >= distance;
+    }
+
+    public double estimateRange() {
+        return currentFuel * fuelEfficiency;
+    }
+
+    public static void main(String[] args) {
+        CarFuelSystem car = new CarFuelSystem(50, 15);
+        System.out.println("Car created: Fuel capacity = 25L, Efficiency = 15 km/L");
+
+        car.refuel(15);
+        System.out.printf("Current fuel: %.2fL%n", car.getCurrentFuel());
+
+        System.out.printf("You can drive %.2f km with this much fuel.%n", car.estimateRange());
+
+        car.drive(100);
+
+        car.drive(350);
+    }
+}
